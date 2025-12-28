@@ -2,7 +2,7 @@
 
 An intelligent invoice processing system that learns from human corrections and applies vendor-specific memory patterns to improve accuracy over time.
 
-## 🎯 Overview
+## Overview
 
 The Flowbit Memory Agent processes invoices and learns from human feedback to:
 - Extract missing fields using vendor-specific patterns
@@ -13,7 +13,7 @@ The Flowbit Memory Agent processes invoices and learns from human feedback to:
 - Detect duplicate invoices
 - Improve decision-making confidence over time
 
-## 🏗️ Architecture & Design
+## Architecture & Design
 
 ### Core Components
 
@@ -56,7 +56,7 @@ Uses SQLite (`memory.db`) with three tables:
 4. **Audit Trail**: Every action is logged with timestamp and details
 5. **Duplicate Prevention**: Detects and flags duplicate invoices before processing
 
-## 📋 Key Features
+## Key Features
 
 ### 1. Service Date Extraction
 - Learns vendor-specific date field patterns (e.g., "Leistungsdatum" for Supplier GmbH)
@@ -95,7 +95,7 @@ Uses SQLite (`memory.db`) with three tables:
   - Dates within 7 days
 - Prevents contradictory memory creation
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -122,7 +122,7 @@ npm run demo
 npm start
 ```
 
-## 📊 Output Format
+## Output Format
 
 For each invoice, the system outputs:
 
@@ -169,7 +169,7 @@ For each invoice, the system outputs:
 }
 ```
 
-## 🎓 Learning Over Time Example
+## Learning Over Time Example
 
 ### First Invoice (INV-A-001)
 - **No memory**: System extracts serviceDate using pattern detection
@@ -182,7 +182,7 @@ For each invoice, the system outputs:
 - **Auto-applied**: Fills serviceDate using learned pattern
 - **Result**: Auto-approved (higher confidence, learned pattern applied)
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 flowbit-memory-agent/
@@ -214,7 +214,7 @@ flowbit-memory-agent/
 └── README.md
 ```
 
-## 🔧 Configuration
+## Configuration
 
 ### TypeScript Configuration
 - `module: ES2020` - ES modules
@@ -246,24 +246,24 @@ CREATE TABLE resolution_memory (
 );
 ```
 
-## 🎯 Expected Outcomes
+## Expected Outcomes
 
 ### Supplier GmbH
-- ✅ After learning from INV-A-001, reliably fills serviceDate from "Leistungsdatum"
-- ✅ INV-A-003 auto-suggests PO-A-051 (single matching PO + item match)
+- After learning from INV-A-001, reliably fills serviceDate from "Leistungsdatum"
+- INV-A-003 auto-suggests PO-A-051 (single matching PO + item match)
 
 ### Parts AG
-- ✅ After learning from INV-B-001, detects "VAT included" and recalculates tax/gross
-- ✅ Missing currency recovered from rawText with vendor-specific confidence
+- After learning from INV-B-001, detects "VAT included" and recalculates tax/gross
+- Missing currency recovered from rawText with vendor-specific confidence
 
 ### Freight & Co
-- ✅ Skonto terms detected and recorded as structured memory
-- ✅ Descriptions like "Seefracht/Shipping" map to SKU FREIGHT
+- Skonto terms detected and recorded as structured memory
+- Descriptions like "Seefracht/Shipping" map to SKU FREIGHT
 
 ### Duplicate Detection
-- ✅ INV-A-004 and INV-B-004 flagged as duplicates (same vendor + invoiceNumber + close dates)
+- INV-A-004 and INV-B-004 flagged as duplicates (same vendor + invoiceNumber + close dates)
 
-## 🧪 Testing
+## Testing
 
 The demo script (`demo/runDemo.ts`) processes all invoices sequentially, showing:
 1. Initial processing with no memory
@@ -271,13 +271,13 @@ The demo script (`demo/runDemo.ts`) processes all invoices sequentially, showing
 3. Application of learned patterns to subsequent invoices
 4. Improvement in confidence and auto-approval rates
 
-## 📝 Scripts
+## Scripts
 
 - `npm start` - Run main index script
 - `npm run demo` - Run learning demonstration
 - `npm run clear-db` - Clear database for fresh start
 
-## 🔍 Key Algorithms
+## Key Algorithms
 
 ### PO Matching Algorithm
 1. Filter POs by vendor
@@ -299,23 +299,11 @@ For each invoice:
   If dates within 7 days → flag as duplicate
 ```
 
-## 🎬 Demo Video Guide
-
-To create the demo video:
-
-1. **Clear the database**: `npm run clear-db`
-2. **Run the demo**: `npm run demo`
-3. **Show the output**: Highlight how:
-   - First invoice requires review and learns patterns
-   - Second invoice from same vendor uses learned memory
-   - Confidence improves over time
-   - Different vendors have different learned patterns
-
-## 📄 License
+## License
 
 This project is part of the Flowbit Memory Agent assignment.
 
-## 👤 Author
+## Author
 
 Flowbit Memory Agent Implementation
 
